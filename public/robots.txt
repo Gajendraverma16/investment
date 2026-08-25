@@ -1,0 +1,33 @@
+# DNA Investment - Robots.txt
+# Allow public marketing and investment pages
+# Block admin, dashboard, and private user pages
+
+User-agent: *
+Allow: /
+Allow: /investment-plans
+Allow: /investment-plans/*
+Allow: /calculator
+Allow: /properties
+Allow: /properties/*
+Allow: /why-dna
+Allow: /dna-finserv
+Allow: /about
+Allow: /contact
+Allow: /privacy
+Allow: /terms
+Allow: /disclaimer
+Allow: /investment-disclosure
+
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /dashboard
+Disallow: /dashboard/*
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Sitemap location
+Sitemap: https://dnainvestment.in/sitemap.xml
