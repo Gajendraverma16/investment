@@ -1,5 +1,11 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import dynamic from "next/dynamic";
+
+/* Skip SSR entirely — avoids style/content hydration mismatch */
+const WhatsAppButton = dynamic(() => import("@/components/WhatsAppButton"), {
+  ssr: false,
+});
 
 // All public/investor pages get Navbar + Footer via this group layout.
 export default function MainLayout({ children }: { children: React.ReactNode }) {
@@ -17,6 +23,8 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         {children}
       </div>
       <Footer />
+      {/* Global floating WhatsApp contact button */}
+      <WhatsAppButton />
     </>
   );
 }

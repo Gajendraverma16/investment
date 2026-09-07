@@ -4,123 +4,171 @@ import { useState } from "react";
 import Link from "next/link";
 import PropertyCard from "@/components/PropertyCard";
 import { properties } from "@/data/properties";
-import { Search, Filter, ArrowRight, Building2 } from "lucide-react";
+import { Search, Filter, ArrowRight, Building2, X } from "lucide-react";
+
+const F = "var(--font-inter)";
 
 export default function PropertiesClient() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [searchTerm, setSearchTerm]           = useState("");
+  const [statusFilter, setStatusFilter]       = useState("all");
   const [investmentFilter, setInvestmentFilter] = useState("all");
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters]         = useState(false);
 
   const filtered = properties.filter((p) => {
     const matchSearch =
       p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       p.location.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchStatus =
-      statusFilter === "all" || p.status === statusFilter;
+    const matchStatus  = statusFilter === "all" || p.status === statusFilter;
     const matchInv =
       investmentFilter === "all" ||
-      (investmentFilter === "low" && p.minInvestment < 1000000) ||
-      (investmentFilter === "medium" &&
-        p.minInvestment >= 1000000 &&
-        p.minInvestment < 2000000) ||
-      (investmentFilter === "high" && p.minInvestment >= 2000000);
+      (investmentFilter === "low"    && p.minInvestment < 1000000)  ||
+      (investmentFilter === "medium" && p.minInvestment >= 1000000 && p.minInvestment < 2000000) ||
+      (investmentFilter === "high"   && p.minInvestment >= 2000000);
     return matchSearch && matchStatus && matchInv;
   });
 
-  const selectCls =
-    "w-full px-4 sm:px-5 py-3 rounded-xl border border-border bg-white text-text-dark focus:outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/20 transition-all duration-200 text-sm";
+  const selectStyle: React.CSSProperties = {
+    width: "100%",
+    padding: "13px 16px",
+    borderRadius: "10px",
+    border: "1px solid #D4CFC4",
+    background: "#FFFFFF",
+    color: "#1A1A1A",
+    fontFamily: F,
+    fontSize: "14px",
+    outline: "none",
+    appearance: "none",
+    cursor: "pointer",
+  };
+
+  const activeFilters =
+    statusFilter !== "all" || investmentFilter !== "all" || searchTerm !== "";
 
   return (
-    <main className="bg-ivory text-text-dark">
-      {/* Hero */}
+    <main style={{ background: "#F8F4ED", color: "#1A1A1A" }}>
+
+      {/* ── HERO ── */}
       <section
-        className="bg-obsidian relative overflow-hidden"
-        style={{
-          paddingTop: "clamp(100px,16vh,140px)",
-          paddingBottom: "clamp(48px,6vw,80px)",
-        }}
+        style={{ background: "#0A0807", position: "relative", overflow: "hidden" }}
       >
-        <div className="absolute inset-0 pointer-events-none">
-          <div
-            className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle at top right, rgba(201,164,92,.1) 0%, transparent 50%)",
-            }}
-          />
-        </div>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 xl:px-16 relative z-10">
-          <p className="text-champagne text-xs font-bold tracking-[0.2em] uppercase mb-4 sm:mb-5">
+        <div className="absolute inset-0 pointer-events-none" style={{
+          background: "radial-gradient(ellipse 70% 60% at 80% 40%, rgba(139,115,85,0.11) 0%, transparent 65%)",
+        }} />
+        <div
+          className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 relative z-10"
+          style={{ paddingTop: "clamp(96px,15vh,136px)", paddingBottom: "clamp(48px,6vw,80px)" }}
+        >
+          <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "16px", fontFamily: F }} className="uppercase">
             Investment Opportunities
           </p>
-          <h1
-            className="font-serif font-bold leading-tight text-white mb-4 sm:mb-6"
-            style={{ fontSize: "clamp(1.75rem,5vw,4rem)" }}
-          >
-            Opportunities Worth Exploring
+          <h1 className="font-serif" style={{ fontSize: "clamp(30px,5vw,68px)", color: "#F8F4ED", letterSpacing: "-0.03em", lineHeight: "1.05", fontWeight: 700, marginBottom: "14px" }}>
+            Curated Properties<br />
+            <span style={{ color: "#C9A87A", fontStyle: "italic" }}>for Serious Investors.</span>
           </h1>
-          <p className="text-white/70 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed">
-            Premium real estate investment opportunities in Indore and across
-            India. Verified projects with transparent terms and documented
-            structures.
+          <p style={{ color: "rgba(248,244,237,0.55)", fontSize: "clamp(14px,1.2vw,17px)", maxWidth: "500px", lineHeight: "1.7", fontFamily: F }}>
+            Premium real estate investment opportunities in Indore. Verified projects with transparent terms and documented structures.
           </p>
         </div>
+        <div style={{ height: "1px", background: "linear-gradient(to right, transparent, rgba(139,115,85,0.30) 30%, rgba(139,115,85,0.30) 70%, transparent)" }} />
       </section>
 
-      {/* Search + Filters */}
-      <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-stone shadow-soft">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 xl:px-16 py-4 sm:py-5">
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
-            <div className="relative flex-1">
-              <Search
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted w-4 h-4 sm:w-5 sm:h-5 pointer-events-none"
-                aria-hidden="true"
-              />
+      {/* ── SEARCH + FILTERS BAR ── */}
+      <div style={{
+        position: "sticky", top: 0, zIndex: 20,
+        background: "rgba(255,255,255,0.96)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+        borderBottom: "1px solid #E8E0D4",
+        boxShadow: "0 2px 16px rgba(26,26,26,0.06)",
+      }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16" style={{ paddingTop: "14px", paddingBottom: "14px" }}>
+          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            {/* Search */}
+            <div style={{ position: "relative", flex: 1 }}>
+              <Search style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", width: "16px", height: "16px", color: "#9A9A9A", pointerEvents: "none" }} aria-hidden="true" />
               <input
                 type="search"
                 placeholder="Search properties or locations…"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={e => setSearchTerm(e.target.value)}
                 aria-label="Search properties"
-                className="w-full pl-11 sm:pl-12 pr-4 py-3 rounded-xl border border-border bg-white text-text-dark placeholder-text-muted/60 focus:outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/20 text-sm transition-all duration-200"
+                style={{
+                  width: "100%",
+                  paddingLeft: "42px",
+                  paddingRight: "14px",
+                  paddingTop: "12px",
+                  paddingBottom: "12px",
+                  borderRadius: "10px",
+                  border: "1px solid #D4CFC4",
+                  background: "#FFFFFF",
+                  color: "#1A1A1A",
+                  fontFamily: F,
+                  fontSize: "14px",
+                  outline: "none",
+                  transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                  boxSizing: "border-box",
+                  minHeight: "48px",
+                }}
+                onFocus={e => { e.currentTarget.style.borderColor = "#8B7355"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(139,115,85,0.10)"; }}
+                onBlur={e => { e.currentTarget.style.borderColor = "#D4CFC4"; e.currentTarget.style.boxShadow = "none"; }}
               />
             </div>
+
             <div className="flex gap-3 items-center">
+              {/* Filters toggle */}
               <button
-                onClick={() => setShowFilters(!showFilters)}
-                className="flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl border border-stone bg-white text-text-dark hover:border-champagne hover:text-champagne text-sm font-semibold transition-all duration-200"
+                type="button"
+                onClick={() => setShowFilters(f => !f)}
                 aria-expanded={showFilters}
                 aria-controls="filter-panel"
-                style={{ minHeight: "44px" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "12px 18px",
+                  borderRadius: "10px",
+                  border: showFilters || activeFilters ? "1px solid rgba(139,115,85,0.40)" : "1px solid #D4CFC4",
+                  background: showFilters || activeFilters ? "rgba(139,115,85,0.08)" : "#FFFFFF",
+                  color: showFilters || activeFilters ? "#8B7355" : "#4A4A4A",
+                  fontFamily: F,
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  minHeight: "48px",
+                  transition: "all 0.2s ease",
+                  whiteSpace: "nowrap",
+                }}
               >
-                <Filter className="w-4 h-4" aria-hidden="true" />
+                <Filter style={{ width: "15px", height: "15px" }} aria-hidden="true" />
                 Filters
+                {activeFilters && (
+                  <span style={{
+                    width: "8px", height: "8px", borderRadius: "50%",
+                    background: "#8B7355",
+                    display: "inline-block",
+                  }} />
+                )}
               </button>
-              <p className="text-text-muted text-sm font-medium whitespace-nowrap">
-                {filtered.length} found
+
+              {/* Count */}
+              <p style={{ color: "#9A9A9A", fontSize: "13px", fontFamily: F, fontWeight: 500, whiteSpace: "nowrap" }}>
+                {filtered.length} {filtered.length === 1 ? "property" : "properties"}
               </p>
             </div>
           </div>
 
+          {/* Filter panel */}
           {showFilters && (
             <div
               id="filter-panel"
-              className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-stone"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+              style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px solid #E8E0D4" }}
             >
               <div>
-                <label
-                  htmlFor="statusFilter"
-                  className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2"
-                >
+                <label htmlFor="statusFilter" style={{ display: "block", fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#9A9A9A", marginBottom: "6px", fontFamily: F }}>
                   Status
                 </label>
-                <select
-                  id="statusFilter"
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className={selectCls}
-                >
+                <select id="statusFilter" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={selectStyle}>
                   <option value="all">All Status</option>
                   <option value="open">Open for Investment</option>
                   <option value="coming-soon">Coming Soon</option>
@@ -130,18 +178,10 @@ export default function PropertiesClient() {
                 </select>
               </div>
               <div>
-                <label
-                  htmlFor="investmentFilter"
-                  className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2"
-                >
+                <label htmlFor="investmentFilter" style={{ display: "block", fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#9A9A9A", marginBottom: "6px", fontFamily: F }}>
                   Investment Range
                 </label>
-                <select
-                  id="investmentFilter"
-                  value={investmentFilter}
-                  onChange={(e) => setInvestmentFilter(e.target.value)}
-                  className={selectCls}
-                >
+                <select id="investmentFilter" value={investmentFilter} onChange={e => setInvestmentFilter(e.target.value)} style={selectStyle}>
                   <option value="all">All Ranges</option>
                   <option value="low">Under ₹10 Lakh</option>
                   <option value="medium">₹10L – ₹20L</option>
@@ -150,14 +190,28 @@ export default function PropertiesClient() {
               </div>
               <div className="flex items-end">
                 <button
-                  onClick={() => {
-                    setSearchTerm("");
-                    setStatusFilter("all");
-                    setInvestmentFilter("all");
+                  type="button"
+                  onClick={() => { setSearchTerm(""); setStatusFilter("all"); setInvestmentFilter("all"); setShowFilters(false); }}
+                  style={{
+                    display: "flex", alignItems: "center", gap: "6px",
+                    width: "100%",
+                    padding: "12px 16px",
+                    borderRadius: "10px",
+                    border: "1px solid #D4CFC4",
+                    background: "#FFFFFF",
+                    color: "#9A9A9A",
+                    fontFamily: F,
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    minHeight: "48px",
+                    justifyContent: "center",
+                    transition: "all 0.2s ease",
                   }}
-                  className="w-full px-5 py-3 rounded-xl border border-stone text-text-muted hover:text-text-dark hover:border-champagne text-sm font-semibold transition-all duration-200"
-                  style={{ minHeight: "44px" }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "#8B7355"; (e.currentTarget as HTMLElement).style.color = "#8B7355"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "#D4CFC4"; (e.currentTarget as HTMLElement).style.color = "#9A9A9A"; }}
                 >
+                  <X style={{ width: "14px", height: "14px" }} aria-hidden="true" />
                   Clear Filters
                 </button>
               </div>
@@ -166,86 +220,73 @@ export default function PropertiesClient() {
         </div>
       </div>
 
-      {/* Grid */}
-      <section className="py-12 sm:py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 xl:px-16">
+      {/* ── PROPERTY GRID ── */}
+      <section style={{ paddingTop: "clamp(48px,7vw,80px)", paddingBottom: "clamp(48px,7vw,80px)" }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
           {filtered.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {filtered.map((property) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              {filtered.map(property => (
                 <PropertyCard key={property.id} property={property} />
               ))}
             </div>
           ) : (
-            <div className="text-center py-16 sm:py-24">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-champagne/10 border border-champagne/20 flex items-center justify-center mx-auto mb-6">
-                <Building2
-                  className="w-8 h-8 sm:w-10 sm:h-10 text-champagne"
-                  aria-hidden="true"
-                />
+            <div style={{ textAlign: "center", paddingTop: "clamp(48px,10vw,96px)", paddingBottom: "clamp(48px,10vw,96px)" }}>
+              <div style={{ width: "72px", height: "72px", borderRadius: "18px", background: "rgba(139,115,85,0.08)", border: "1px solid rgba(139,115,85,0.16)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px" }}>
+                <Building2 style={{ width: "32px", height: "32px", color: "#8B7355" }} aria-hidden="true" />
               </div>
-              <p className="text-text-muted text-lg sm:text-xl mb-6 font-medium">
+              <p style={{ color: "#6A6A6A", fontSize: "clamp(15px,1.5vw,18px)", fontFamily: F, fontWeight: 500, marginBottom: "20px" }}>
                 No properties match your filters
               </p>
               <button
-                onClick={() => {
-                  setSearchTerm("");
-                  setStatusFilter("all");
-                  setInvestmentFilter("all");
+                type="button"
+                onClick={() => { setSearchTerm(""); setStatusFilter("all"); setInvestmentFilter("all"); }}
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: "8px",
+                  background: "#1A1A1A", color: "#F8F4ED",
+                  padding: "13px 28px", borderRadius: "999px",
+                  fontFamily: F, fontSize: "14px", fontWeight: 600,
+                  border: "none", cursor: "pointer", minHeight: "48px",
+                  transition: "opacity 0.2s ease",
                 }}
-                className="inline-flex items-center gap-2 bg-obsidian text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold hover:bg-midnight transition-all duration-200"
-                style={{ minHeight: "48px" }}
               >
-                Clear Filters
+                Clear All Filters
               </button>
             </div>
           )}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 sm:py-24 md:py-32 bg-obsidian relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle at center, rgba(201,164,92,.15) 0%, transparent 50%)",
-            }}
-          />
-        </div>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 xl:px-16 text-center relative z-10">
-          <h2
-            className="font-serif font-bold text-white mb-4 sm:mb-6 leading-tight"
-            style={{ fontSize: "clamp(1.75rem,5vw,3.5rem)" }}
-          >
+      {/* ── CTA ── */}
+      <section style={{ background: "#0A0807", position: "relative", overflow: "hidden" }}>
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(139,115,85,0.09) 0%, transparent 70%)" }} />
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 text-center relative z-10" style={{ paddingTop: "clamp(64px,10vw,112px)", paddingBottom: "clamp(64px,10vw,112px)" }}>
+          <h2 className="font-serif" style={{ fontSize: "clamp(26px,4.5vw,56px)", color: "#F8F4ED", letterSpacing: "-0.04em", fontWeight: 700, lineHeight: "1.05", marginBottom: "14px" }}>
             Need Help Choosing?
           </h2>
-          <p className="text-white/70 text-base sm:text-lg md:text-xl mb-10 sm:mb-12 max-w-2xl mx-auto">
-            Use our calculator to understand potential returns or contact us for
-            personalised guidance.
+          <p style={{ color: "rgba(248,244,237,0.50)", fontSize: "clamp(14px,1.3vw,17px)", marginBottom: "36px", fontFamily: F, maxWidth: "440px", margin: "0 auto 36px", lineHeight: "1.7" }}>
+            Use our calculator to understand potential returns or contact us for personalised guidance.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/calculator"
-              className="group inline-flex items-center justify-center gap-3 bg-gradient-gold text-white px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-semibold transition-all duration-300 hover:opacity-90 hover:scale-[1.02] shadow-gold"
-              style={{ minHeight: "52px" }}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link href="/calculator"
+              className="inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-300 w-full sm:w-auto"
+              style={{ background: "linear-gradient(135deg, #8B7355, #A68B68)", color: "#FFFFFF", fontSize: "clamp(13px,1.2vw,15px)", padding: "14px 32px", fontFamily: F, boxShadow: "0 6px 28px rgba(139,115,85,0.30)", minHeight: "52px", maxWidth: "220px" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.88"; (e.currentTarget as HTMLElement).style.transform = "scale(1.02)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "scale(1)"; }}
             >
-              Calculate Returns
-              <ArrowRight
-                className="w-5 h-5 group-hover:translate-x-1 transition-transform"
-                aria-hidden="true"
-              />
+              Calculate Returns <ArrowRight style={{ width: "16px", height: "16px" }} />
             </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-3 border border-white/25 text-white font-semibold text-sm px-8 sm:px-10 py-4 sm:py-5 rounded-xl hover:border-white/50 hover:bg-white/5 transition-all"
-              style={{ minHeight: "52px" }}
+            <Link href="/contact"
+              className="inline-flex items-center justify-center gap-2 font-medium rounded-full border transition-all duration-300 w-full sm:w-auto"
+              style={{ borderColor: "rgba(248,244,237,0.22)", color: "rgba(248,244,237,0.80)", fontSize: "clamp(13px,1.2vw,15px)", padding: "14px 32px", fontFamily: F, minHeight: "52px", maxWidth: "180px" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(248,244,237,0.06)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(248,244,237,0.38)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(248,244,237,0.22)"; }}
             >
               Contact Us
             </Link>
           </div>
         </div>
       </section>
+
     </main>
   );
 }

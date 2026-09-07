@@ -323,3 +323,1170 @@ img {
   border-color: #8B7355;
   box-shadow: 0 0 0 3px rgba(139,115,85,0.12);
 }
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE SAFEGUARDS
+   ─────────────────────────────────────────────────── */
+
+/* ── Box sizing across the board ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ── Prevent horizontal scroll at root ── */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ── Images / media never overflow their container ── */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+/* ── Touch target quality ── */
+button,
+[role="button"],
+a {
+  touch-action: manipulation;
+}
+
+/* ── Prevent text from blowing out narrow containers ── */
+p, li, span, dd, dt {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ── Keep currency strings unbroken ── */
+.no-break {
+  white-space: nowrap;
+}
+
+/* ── Recharts never escapes its wrapper ── */
+.recharts-wrapper,
+.recharts-surface {
+  max-width: 100% !important;
+  overflow: visible;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER RESPONSIVE LAYOUT
+   ─────────────────────────────────────────────────── */
+
+/* Mobile: single column stack */
+.footer-grid {
+  grid-template-columns: 1fr !important;
+}
+
+/* sm (≥ 640px): brand full-width top row, link columns below */
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .footer-grid > *:first-child {
+    grid-column: 1 / -1;
+  }
+  .footer-links-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* lg (≥ 1024px): 3-column — brand | links | legal */
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 2fr 2fr 1.2fr !important;
+    gap: clamp(32px, 4vw, 64px) !important;
+  }
+  .footer-grid > *:first-child {
+    grid-column: auto !important;
+  }
+  .footer-links-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .footer-bottom {
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1280px) {
+  .footer-grid {
+    grid-template-columns: 2.2fr 1.8fr 1.2fr !important;
+  }
+}
+
+/* ── Footer bottom bar: centered stack on mobile ── */
+.footer-bottom {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ═══════════════════════════════════════════════════════
+   INPUT — PREVENT IOS AUTO-ZOOM
+   ─────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea,
+  .input-premium {
+    font-size: 16px !important; /* prevents iOS from zooming in on focus */
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVBAR — MOBILE OVERFLOW GUARD
+   ─────────────────────────────────────────────────── */
+@media (max-width: 479px) {
+  /* Tighten the floating nav on very small screens */
+  header > nav {
+    width: calc(100vw - 24px) !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   VERY SMALL SCREENS (320px)
+   ─────────────────────────────────────────────────── */
+@media (max-width: 359px) {
+  /* Slightly tighten display headings to avoid awkward 2-char orphans */
+  h1 {
+    font-size: clamp(34px, 10vw, 44px) !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   PREMIUM UI/UX REFINEMENTS
+   DNA Investment — Editorial Investment Platform
+   ─────────────────────────────────────────────────── */
+
+/* ── Refined section spacing ── */
+.section-xl {
+  padding-top: clamp(80px, 12vw, 160px);
+  padding-bottom: clamp(80px, 12vw, 160px);
+}
+.section-lg {
+  padding-top: clamp(64px, 10vw, 120px);
+  padding-bottom: clamp(64px, 10vw, 120px);
+}
+.section-md {
+  padding-top: clamp(48px, 8vw, 96px);
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+/* ── Premium container widths ── */
+.container-xl {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 5vw, 64px);
+  padding-right: clamp(20px, 5vw, 64px);
+}
+
+/* ── Eyebrow label ── */
+.eyebrow-label {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(8px, 0.9vw, 10px);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* ── Editorial serif heading ── */
+.heading-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  font-weight: 700;
+}
+
+/* ── Micro-interactions: card hover lift ── */
+.card-lift {
+  transition: transform 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.30s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 56px rgba(26, 26, 26, 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+/* ── Premium button base ── */
+.btn-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.22s ease,
+              box-shadow 0.22s ease;
+  cursor: pointer;
+  min-height: 52px;
+  white-space: nowrap;
+}
+.btn-premium:hover {
+  transform: scale(1.025);
+}
+.btn-premium:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-premium:hover {
+    transform: none;
+  }
+}
+
+/* ── Gold button ── */
+.btn-gold-premium {
+  background: linear-gradient(135deg, #8B7355, #A68B68);
+  color: #FFFFFF;
+  box-shadow: 0 6px 28px rgba(139, 115, 85, 0.30);
+}
+.btn-gold-premium:hover {
+  opacity: 0.90;
+  box-shadow: 0 10px 40px rgba(139, 115, 85, 0.40);
+}
+
+/* ── Dark button ── */
+.btn-dark-premium {
+  background: #1A1A1A;
+  color: #F8F4ED;
+  box-shadow: 0 4px 20px rgba(26, 26, 26, 0.18);
+}
+.btn-dark-premium:hover {
+  background: #2A2A2A;
+}
+
+/* ── Outline button ── */
+.btn-outline-ivory {
+  background: transparent;
+  border: 1px solid rgba(245, 237, 216, 0.22);
+  color: rgba(245, 237, 216, 0.78);
+}
+.btn-outline-ivory:hover {
+  border-color: rgba(245, 237, 216, 0.40);
+  background: rgba(245, 237, 216, 0.06);
+}
+
+/* ── Reveal animation ── */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal-up {
+  animation: revealUp 0.72s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    animation: none;
+  }
+}
+
+/* ── Stagger delays ── */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* ── Smooth number / text transition ── */
+.transition-value {
+  transition: color 0.3s ease;
+}
+
+/* ── Premium input focus (dark theme) ── */
+.input-dark {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #F8F4ED;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.input-dark:focus {
+  border-color: rgba(139, 115, 85, 0.60);
+  box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.14);
+}
+
+/* ── Investment stat number — large serif ── */
+.stat-number {
+  font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* ── Gold accent text ── */
+.text-gold {
+  color: #8B7355;
+}
+.text-gold-light {
+  color: #C9A87A;
+}
+
+/* ── Section divider line ── */
+.section-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212, 207, 196, 0.60) 25%, rgba(212, 207, 196, 0.60) 75%, transparent);
+  margin: 0;
+}
+
+/* ── Investment card chip ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.chip-gold {
+  background: rgba(201, 168, 100, 0.12);
+  color: #C9A87A;
+  border: 1px solid rgba(201, 168, 100, 0.22);
+}
+.chip-dark {
+  background: rgba(26, 26, 26, 0.85);
+  color: rgba(248, 244, 237, 0.70);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.chip-green {
+  background: rgba(61, 90, 61, 0.18);
+  color: #7AB87A;
+  border: 1px solid rgba(61, 90, 61, 0.30);
+}
+
+/* ── Plan card horizontal row ── */
+.plan-row {
+  background: #FFFFFF;
+  border: 1px solid #EAE4DA;
+  border-radius: 16px;
+  padding: clamp(16px, 2.5vw, 28px) clamp(16px, 2.5vw, 32px);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  align-items: center;
+}
+.plan-row:hover {
+  box-shadow: 0 8px 32px rgba(26, 26, 26, 0.08);
+  transform: translateY(-2px);
+  border-color: rgba(139, 115, 85, 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-row:hover {
+    transform: none;
+  }
+}
+
+/* ── Property card row ── */
+.property-row {
+  background: #FFFFFF;
+  border: 1px solid #EAE4DA;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.property-row:hover {
+  box-shadow: 0 8px 32px rgba(26, 26, 26, 0.08);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .property-row:hover {
+    transform: none;
+  }
+}
+
+/* ── Dashboard tab ── */
+.dash-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+}
+.dash-tab:hover:not(.dash-tab-active) {
+  background: rgba(232, 224, 212, 0.50);
+  color: #1A1A1A;
+}
+.dash-tab-active {
+  background: #1A1A1A;
+  color: #F8F4ED;
+}
+
+/* ── Dashboard stat card ── */
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E0D4;
+  border-radius: 18px;
+  padding: clamp(18px, 2.5vw, 24px);
+  transition: box-shadow 0.25s ease;
+}
+.stat-card:hover {
+  box-shadow: 0 6px 24px rgba(26, 26, 26, 0.08);
+}
+
+/* ── Full-width mobile CTA ── */
+@media (max-width: 479px) {
+  .cta-full-mobile {
+    width: 100%;
+    max-width: 100% !important;
+  }
+}
+
+/* ── Property status badge ── */
+.badge-open {
+  background: rgba(61, 90, 61, 0.10);
+  color: #3D6B3D;
+  border: 1px solid rgba(61, 90, 61, 0.18);
+}
+.badge-coming {
+  background: rgba(139, 107, 61, 0.10);
+  color: #8B6A30;
+  border: 1px solid rgba(139, 107, 61, 0.18);
+}
+.badge-closed {
+  background: rgba(100, 100, 100, 0.10);
+  color: #6B6B6B;
+  border: 1px solid rgba(100, 100, 100, 0.14);
+}
+
+/* ── Premium PropertyCard upgrade ── */
+.property-card-premium {
+  background: #FFFFFF;
+  border: 1px solid #E8E0D4;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.30s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.30s ease;
+}
+.property-card-premium:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(26, 26, 26, 0.12);
+  border-color: rgba(139, 115, 85, 0.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .property-card-premium:hover {
+    transform: none;
+  }
+}
+
+/* ── Auth page input focus ── */
+.auth-input:focus {
+  border-color: rgba(139, 115, 85, 0.50) !important;
+  box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.12) !important;
+}
+
+/* ── Gradient text (gold) ── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #8B7355, #C9A87A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Skeleton loading shimmer ── */
+.skeleton {
+  background: linear-gradient(90deg, #F0EAE0 25%, #E8E0D4 50%, #F0EAE0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── Financial data row ── */
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(212, 207, 196, 0.45);
+}
+.data-row:last-child {
+  border-bottom: none;
+}
+
+/* ── Mobile hero section order override ── */
+@media (max-width: 1023px) {
+  .hero-visual-mobile-last {
+    order: 2;
+  }
+  .hero-content-mobile-first {
+    order: 1;
+  }
+}
+
+/* ── Sticky anchor nav in investment-plans ── */
+.anchor-nav-item {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0.02em;
+  color: #7A7A7A;
+  text-decoration: none;
+  transition: background 0.20s ease, color 0.20s ease;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.anchor-nav-item:hover {
+  background: rgba(139, 115, 85, 0.10);
+  color: #8B7355;
+}
+
+/* ── Hero trust strip ── */
+.trust-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  row-gap: 6px;
+}
+.trust-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(8px, 0.9vw, 9.5px);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #8A7860;
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* ── Calculator result highlight ── */
+.result-hero-number {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: #F5EDD8;
+  word-break: break-all;
+}
+
+/* ── Journey step ── */
+.journey-step-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #E0D8CC;
+  box-shadow: 0 2px 12px rgba(26, 26, 26, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #9A7228;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Premium table ── */
+.premium-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.premium-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9A9A9A;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E8E0D4;
+  font-family: var(--font-inter), sans-serif;
+}
+.premium-table td {
+  padding: 16px;
+  border-bottom: 1px solid rgba(232, 224, 212, 0.50);
+  font-size: 14px;
+  color: #1A1A1A;
+  font-family: var(--font-inter), sans-serif;
+}
+.premium-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── MOBILE SPECIFIC ── */
+@media (max-width: 639px) {
+  /* Ensure all section headings are readable on 375px */
+  .section-heading-responsive {
+    font-size: clamp(26px, 8.5vw, 36px) !important;
+  }
+
+  /* Calculator input rows full-width */
+  .calc-input-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Plan card mobile — stack content */
+  .plan-card-mobile-stack {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* Stat grid 2-col on mobile */
+  .stat-grid-mobile {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Journey: vertical layout */
+  .journey-grid-mobile {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── PREVENT ORPHAN ON CTA ── */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ── 320px safety ── */
+@media (max-width: 359px) {
+  .hero-cta-wrap {
+    flex-direction: column !important;
+  }
+  .hero-cta-wrap > a,
+  .hero-cta-wrap > button {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* ── Investment plan number decorative circle ── */
+.plan-num-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid #E8E0D4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Anchor offset for sticky nav ── */
+[id] {
+  scroll-margin-top: 100px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MICRO-INTERACTIONS & POLISH
+   DNA Investment — Final layer
+   ─────────────────────────────────────────────────── */
+
+/* ── Smooth page transitions ── */
+main {
+  animation: pageFadeIn 0.40s ease both;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+}
+
+/* ── Link underline reveal on hover ── */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+.link-underline:hover::after { width: 100%; }
+
+/* ── Nav link active dot indicator ── */
+.nav-active-dot {
+  display: inline-block;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #8B7355;
+  margin-left: 6px;
+  vertical-align: middle;
+  opacity: 0.80;
+}
+
+/* ── Hover: gold border glow ── */
+.hover-gold-border {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-gold-border:hover {
+  border-color: rgba(139, 115, 85, 0.35) !important;
+  box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.08);
+}
+
+/* ── Hover: subtle lift + shadow (investment/property rows) ── */
+.hover-lift {
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.28s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 44px rgba(26, 26, 26, 0.10);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift:hover { transform: none; }
+}
+
+/* ── Dark card hover glow ── */
+.hover-dark-glow {
+  transition: box-shadow 0.30s ease;
+}
+.hover-dark-glow:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45),
+              0 0 0 1px rgba(139, 115, 85, 0.18);
+}
+
+/* ── Image zoom on parent hover ── */
+.img-zoom-parent .img-zoom-child {
+  transition: transform 0.70s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.img-zoom-parent:hover .img-zoom-child {
+  transform: scale(1.055);
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-zoom-parent:hover .img-zoom-child { transform: none; }
+}
+
+/* ── Arrow nudge on hover ── */
+.arrow-nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.22s ease;
+}
+.arrow-nudge:hover { gap: 10px; }
+.arrow-nudge svg {
+  transition: transform 0.22s ease;
+}
+.arrow-nudge:hover svg {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-nudge:hover { gap: 6px; }
+  .arrow-nudge:hover svg { transform: none; }
+}
+
+/* ── Stat number count-up shimmer ── */
+@keyframes statReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.stat-reveal {
+  animation: statReveal 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-reveal { animation: none; }
+}
+
+/* ── Progress bar fill animation ── */
+@keyframes barFill {
+  from { width: 0 !important; }
+}
+.bar-animate {
+  animation: barFill 1.0s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-animate { animation: none; }
+}
+
+/* ── Floating investment card pulse ── */
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0);   box-shadow: 0 24px 72px rgba(28,24,18,0.12); }
+  50%       { transform: translateY(-6px); box-shadow: 0 32px 88px rgba(28,24,18,0.16); }
+}
+.float-pulse {
+  animation: floatPulse 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-pulse { animation: none; }
+}
+
+/* ── Gold shimmer on featured badge ── */
+@keyframes goldShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.badge-shimmer {
+  background: linear-gradient(90deg,
+    rgba(201,168,100,0.12) 25%,
+    rgba(201,168,100,0.30) 50%,
+    rgba(201,168,100,0.12) 75%
+  );
+  background-size: 200% auto;
+  animation: goldShimmer 3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge-shimmer { animation: none; }
+}
+
+/* ── Scroll-triggered reveal (CSS only — no JS needed) ── */
+@supports (animation-timeline: scroll()) {
+  .scroll-reveal {
+    animation: revealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal { animation: none; }
+  }
+}
+
+/* ── Focus ring — accessible, on-brand ── */
+:focus-visible {
+  outline: 2px solid rgba(139, 115, 85, 0.70);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ── Button press feedback ── */
+button:active:not(:disabled),
+[role="button"]:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+}
+
+/* ── Skeleton loader ── */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 1;    }
+  50%       { opacity: 0.45; }
+}
+.skeleton-pulse {
+  animation: skeletonPulse 1.8s ease-in-out infinite;
+  background: #E8E0D4;
+  border-radius: 8px;
+}
+
+/* ── Input field — animated left border on focus ── */
+.input-animated {
+  position: relative;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.input-animated:focus {
+  border-color: #8B7355 !important;
+  box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.14) !important;
+}
+
+/* ── Tab active indicator line ── */
+.tab-line {
+  position: relative;
+}
+.tab-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 2px;
+  background: #8B7355;
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+.tab-line.active::after,
+.tab-line[aria-selected="true"]::after {
+  width: 80%;
+}
+
+/* ── Tooltip-style title hover ── */
+.tooltip-host {
+  position: relative;
+}
+.tooltip-body {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%; transform: translateX(-50%);
+  background: #1A1A1A;
+  color: #F8F4ED;
+  font-size: 11px;
+  font-family: var(--font-inter), sans-serif;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  z-index: 100;
+}
+.tooltip-host:hover .tooltip-body { opacity: 1; }
+
+/* ── Smooth color transitions on status badges ── */
+.badge-transition {
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ── Section entrance — stagger children ── */
+.stagger-children > * {
+  animation: revealUp 0.60s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms;   }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms;  }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+@media (prefers-reduced-motion: reduce) {
+  .stagger-children > * { animation: none; }
+}
+
+/* ── Smooth icon color change ── */
+svg {
+  transition: color 0.20s ease, opacity 0.20s ease;
+}
+
+/* ── Gold divider pulse ── */
+@keyframes dividerGlow {
+  0%, 100% { opacity: 0.50; }
+  50%       { opacity: 0.90; }
+}
+.divider-glow {
+  animation: dividerGlow 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .divider-glow { animation: none; }
+}
+
+/* ── Auth page spinning loader ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Responsive overflow safety ── */
+.overflow-x-clip {
+  overflow-x: clip;
+}
+
+/* ── Mobile: 44px minimum for all interactive elements ── */
+@media (max-width: 768px) {
+  button,
+  [role="button"],
+  a.btn,
+  input[type="submit"],
+  input[type="button"] {
+    min-height: 44px;
+  }
+}
+
+/* ── Server-component-safe CTA hover classes ── */
+
+/* Gold gradient button hover */
+.btn-hover-gold {
+  background: linear-gradient(135deg, #8B7355, #A68B68);
+  color: #FFFFFF;
+  box-shadow: 0 6px 28px rgba(139, 115, 85, 0.30);
+  transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.btn-hover-gold:hover {
+  opacity: 0.88;
+  transform: scale(1.02);
+  box-shadow: 0 10px 36px rgba(139, 115, 85, 0.42);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-hover-gold:hover { transform: none; }
+}
+
+/* Dark button hover */
+.btn-hover-dark {
+  background: #1A1A1A;
+  color: #F8F4ED;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+.btn-hover-dark:hover {
+  background: #2A2A2A;
+  transform: scale(1.02);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-hover-dark:hover { transform: none; }
+}
+
+/* Ivory outline button hover (on dark bg) */
+.btn-hover-outline-ivory {
+  border: 1px solid rgba(248, 244, 237, 0.22);
+  color: rgba(248, 244, 237, 0.80);
+  background: transparent;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+.btn-hover-outline-ivory:hover {
+  background: rgba(248, 244, 237, 0.06);
+  border-color: rgba(248, 244, 237, 0.40);
+}
+
+/* Outline button on light bg */
+.btn-hover-outline-dark {
+  border: 1px solid rgba(28, 24, 18, 0.22);
+  color: #3A3020;
+  background: transparent;
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+.btn-hover-outline-dark:hover {
+  border-color: #9A7228;
+  color: #9A7228;
+}
+
+/* Link with arrow — text gold hover */
+.link-hover-gold {
+  color: #8B7355;
+  transition: opacity 0.20s ease;
+}
+.link-hover-gold:hover { opacity: 0.68; }
+
+/* CTA section link ghost hover */
+.link-hover-ghost {
+  transition: opacity 0.20s ease;
+}
+.link-hover-ghost:hover { opacity: 0.72; }
+
+/* ═══════════════════════════════════════════════════════
+   WHATSAPP FLOATING BUTTON
+   ─────────────────────────────────────────────────── */
+
+/* Entry */
+@keyframes wa-enter {
+  from { opacity: 0; transform: translateY(24px) scale(0.80); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Pulse ring 1 — tight */
+@keyframes wa-ring-1 {
+  0%        { transform: scale(1);    opacity: 0.55; }
+  70%, 100% { transform: scale(1.72); opacity: 0;    }
+}
+
+/* Pulse ring 2 — wide */
+@keyframes wa-ring-2 {
+  0%        { transform: scale(1);    opacity: 0.30; }
+  70%, 100% { transform: scale(2.18); opacity: 0;    }
+}
+
+/* Button breathing glow */
+@keyframes wa-breathe {
+  0%,  100% {
+    box-shadow: 0 4px 16px rgba(37,211,102,0.45), 0 1px 4px rgba(0,0,0,0.15);
+  }
+  50% {
+    box-shadow: 0 6px 28px rgba(37,211,102,0.75), 0 0 18px rgba(37,211,102,0.30), 0 2px 6px rgba(0,0,0,0.12);
+  }
+}
+
+.wa-wrapper {
+  animation: wa-enter 0.60s cubic-bezier(0.34,1.56,0.64,1) 1.0s both;
+}
+.wa-ring-1 { animation: wa-ring-1 2.6s ease-out 1.6s infinite; }
+.wa-ring-2 { animation: wa-ring-2 2.6s ease-out 2.2s infinite; }
+
+.wa-btn {
+  animation: wa-breathe 3.2s ease-in-out 2.0s infinite;
+  transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s ease;
+}
+.wa-btn:hover {
+  animation: none !important;
+  transform: scale(1.14) !important;
+  box-shadow: 0 10px 36px rgba(37,211,102,0.70), 0 2px 10px rgba(0,0,0,0.18) !important;
+}
+.wa-btn:active { transform: scale(0.94) !important; }
+
+/* Tooltip */
+.wa-tip {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  background: #111;
+  color: #F8F4ED;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-family: var(--font-inter), sans-serif;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 7px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+.wa-tip::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left-color: #111;
+}
+.wa-wrapper:hover .wa-tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-ring-1, .wa-ring-2 { animation: none; opacity: 0; }
+  .wa-btn { animation: none; }
+  .wa-btn:hover { transform: scale(1.08) !important; }
+}
+
+@media (max-width: 639px) {
+  .wa-wrapper { bottom: 18px !important; right: 18px !important; }
+  .wa-btn     { width: 54px !important; height: 54px !important; }
+  .wa-tip     { display: none !important; }
+}

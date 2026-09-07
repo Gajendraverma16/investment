@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background square with rounded corners -->
+  <rect width="64" height="64" rx="10" fill="url(#logoGrad)"/>
+
+  <!-- Subtle inner border -->
+  <rect x="1" y="1" width="62" height="62" rx="9.5" stroke="rgba(255,255,255,0.18)" stroke-width="1" fill="none"/>
+
+  <!-- Gradient definition -->
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#8B7355"/>
+      <stop offset="100%" stop-color="#6B5A44"/>
+    </linearGradient>
+  </defs>
+
+  <!-- "DNA" text — bold, tightly spaced -->
+  <text
+    x="32"
+    y="36"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="22"
+    fill="#F8F4ED"
+    letter-spacing="1"
+  >DNA</text>
+
+  <!-- Thin rule under DNA -->
+  <line x1="12" y1="40" x2="52" y2="40" stroke="rgba(248,244,237,0.35)" stroke-width="0.75"/>
+
+  <!-- "INVESTMENT" subtext -->
+  <text
+    x="32"
+    y="51"
+    text-anchor="middle"
+    font-family="'Helvetica Neue', Arial, sans-serif"
+    font-weight="600"
+    font-size="6.5"
+    fill="rgba(248,244,237,0.70)"
+    letter-spacing="2.2"
+  >INVESTMENT</text>
+</svg>

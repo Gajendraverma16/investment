@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+
+  <!-- Gold gradient circle — same as navbar badge -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"  stop-color="#8B7355"/>
+      <stop offset="100%" stop-color="#A68B68"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="32" cy="32" r="32" fill="url(#g)"/>
+
+  <!-- Subtle inner ring -->
+  <circle cx="32" cy="32" r="30.5"
+    stroke="rgba(255,255,255,0.18)" stroke-width="1" fill="none"/>
+
+  <!-- "D" — bold white serif, centred -->
+  <text
+    x="32" y="44"
+    text-anchor="middle"
+    font-family="Georgia,'Times New Roman',serif"
+    font-size="38"
+    font-weight="700"
+    fill="#FFFFFF"
+    letter-spacing="-1"
+  >D</text>
+
+</svg>

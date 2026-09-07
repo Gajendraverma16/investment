@@ -47,6 +47,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: BASE_URL,
   },
+  icons: {
+    icon:             [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut:         [{ url: "/favicon.svg" }],
+    apple:            [{ url: "/favicon.svg" }],
+  },
   openGraph: {
     title: "DNA Investment | Real Estate Investment in Indore",
     description:
@@ -96,8 +101,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" className="scroll-smooth">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* ── Favicon set ── */}
+        <link rel="icon"             href="/favicon.svg"  type="image/svg+xml" />
+        <link rel="icon"             href="/favicon.ico"  sizes="48x48" />
+        <link rel="apple-touch-icon" href="/favicon.svg" />
+        <meta name="theme-color"     content="#1A1208" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
