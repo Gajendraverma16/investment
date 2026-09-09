@@ -38,14 +38,14 @@ export default function PrivacyPage() {
     <main style={{ backgroundColor: "#F8F4ED", color: "#1A1A1A" }}>
       <section style={{ background: "#0A0807", position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 60% at 80% 40%, rgba(139,115,85,0.11) 0%, transparent 65%)" }} />
-        <div className="max-w-7xl mx-auto px-6 lg:px-16 relative z-10" style={{ paddingTop: "clamp(130px, 18vh, 180px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
-          <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "20px", fontFamily: F }} className="uppercase">Legal</p>
-          <h1 className="font-serif" style={{ fontSize: "clamp(40px, 6vw, 72px)", color: "#F8F4ED", letterSpacing: "-0.04em", lineHeight: "1.0", fontWeight: 700 }}>Privacy Policy</h1>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 relative z-10" style={{ paddingTop: "clamp(90px, 15vh, 160px)", paddingBottom: "clamp(48px, 6vw, 80px)" }}>
+          <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "16px", fontFamily: F }} className="uppercase">Legal</p>
+          <h1 className="font-serif" style={{ fontSize: "clamp(28px,7vw,72px)", color: "#F8F4ED", letterSpacing: "-0.04em", lineHeight: "1.0", fontWeight: 700 }}>Privacy Policy</h1>
         </div>
         <div style={{ height: "1px", background: "linear-gradient(to right, transparent, rgba(139,115,85,0.30) 30%, rgba(139,115,85,0.30) 70%, transparent)" }} />
       </section>
       <section>
-        <div className="max-w-3xl mx-auto px-6 lg:px-8" style={{ paddingTop: "clamp(48px, 6vw, 80px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8" style={{ paddingTop: "clamp(36px, 5vw, 64px)", paddingBottom: "clamp(48px, 7vw, 100px)" }}>
           <div style={{ background: "#FFFFFF", border: "1px solid #E8E0D4", borderRadius: "12px", padding: "16px 20px", marginBottom: "40px" }}>
             <p style={{ color: "#6B6B6B", fontSize: "13px", fontFamily: F }}><span style={{ fontWeight: 700, color: "#1A1A1A" }}>Last Updated:</span> {new Date().toLocaleDateString("en-IN")}</p>
           </div>

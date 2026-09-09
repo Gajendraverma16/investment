@@ -20,9 +20,9 @@ export default function InvestmentDisclosurePage() {
       {/* Hero */}
       <section style={{ background: "#0A0807", position: "relative", overflow: "hidden" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 60% at 80% 40%, rgba(139,115,85,0.11) 0%, transparent 65%)" }} />
-        <div className="max-w-7xl mx-auto px-6 lg:px-16 relative z-10" style={{ paddingTop: "clamp(130px, 18vh, 180px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
-          <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "20px", fontFamily: F }} className="uppercase">Legal</p>
-          <h1 className="font-serif" style={{ fontSize: "clamp(40px, 6vw, 72px)", color: "#F8F4ED", letterSpacing: "-0.04em", lineHeight: "1.0", fontWeight: 700 }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 relative z-10" style={{ paddingTop: "clamp(90px, 15vh, 160px)", paddingBottom: "clamp(48px, 6vw, 80px)" }}>
+          <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "16px", fontFamily: F }} className="uppercase">Legal</p>
+          <h1 className="font-serif" style={{ fontSize: "clamp(28px,7vw,72px)", color: "#F8F4ED", letterSpacing: "-0.04em", lineHeight: "1.0", fontWeight: 700 }}>
             Investment Disclosure
           </h1>
         </div>

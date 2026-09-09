@@ -318,10 +318,10 @@ export default function CalculatorClient() {
                     <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
                       {breakdown.slice(0, 6).map((m) => (
                         <div key={m.month} className="flex items-center justify-between" style={{ padding: "10px 0", borderBottom: "1px solid rgba(232,224,212,0.50)" }}>
-                          <span style={{ color: "#9A9A9A", fontSize: "12px", fontFamily: F, width: "68px", flexShrink: 0 }}>
+                          <span style={{ color: "#9A9A9A", fontSize: "12px", fontFamily: F, width: "clamp(52px,14vw,68px)", flexShrink: 0 }}>
                             Month {m.month}
                           </span>
-                          <div style={{ flex: 1, marginLeft: "12px", marginRight: "12px", minWidth: 0 }}>
+                          <div style={{ flex: 1, marginLeft: "8px", marginRight: "8px", minWidth: 0 }}>
                             <div style={{ height: "6px", background: "#E8E0D4", borderRadius: "999px", overflow: "hidden" }}>
                               <div
                                 style={{

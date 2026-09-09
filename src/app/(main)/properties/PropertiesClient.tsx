@@ -161,7 +161,7 @@ export default function PropertiesClient() {
           {showFilters && (
             <div
               id="filter-panel"
-              className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"
               style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px solid #E8E0D4" }}
             >
               <div>

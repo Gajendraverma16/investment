@@ -225,8 +225,8 @@ export default function InvestmentPlansPage() {
                     {plan.desc}
                   </p>
 
-                  {/* Fields grid — 2-col on all sizes */}
-                  <div className="grid grid-cols-2 gap-3" style={{ marginBottom: "clamp(20px,3vw,28px)" }}>
+                  {/* Fields grid — 2-col on sm+, 1-col on very small mobile */}
+                  <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3 plan-fields-grid" style={{ marginBottom: "clamp(20px,3vw,28px)" }}>
                     {plan.fields.map(({ label, value }) => (
                       <div key={label} style={{ background: "#F8F4ED", border: "1px solid #E8E0D4", borderRadius: "12px", padding: "clamp(12px,1.8vw,16px)" }}>
                         <p style={{ color: "#9A9A9A", fontSize: "clamp(9px,0.85vw,10px)", letterSpacing: "0.12em", fontFamily: F.inter, marginBottom: "4px", fontWeight: 600 }} className="uppercase">{label}</p>

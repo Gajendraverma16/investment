@@ -15,10 +15,11 @@ const fieldInput: React.CSSProperties = {
   border: "1px solid rgba(255,255,255,0.10)",
   borderRadius: "12px",
   color: "#F8F4ED",
-  fontSize: "14px",
+  fontSize: "16px",   /* 16px prevents iOS zoom on focus */
   fontFamily: F,
   outline: "none",
   boxSizing: "border-box" as const,
+  minHeight: "52px",
 };
 
 export default function ForgotPasswordPage() {
@@ -27,25 +28,25 @@ export default function ForgotPasswordPage() {
   const [done, setDone] = useState(false);
 
   return (
-    <main style={{ minHeight: "100vh", background: "#0A0807", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 16px" }}>
+    <main style={{ minHeight: "100vh", background: "#0A0807", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "clamp(28px,6vw,60px) clamp(16px,4vw,24px)", paddingTop: "clamp(28px,8vw,60px)" }}>
       <div className="fixed inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(139,115,85,0.10) 0%, transparent 65%)" }} />
 
       <div style={{ width: "100%", maxWidth: "400px", position: "relative", zIndex: 1 }}>
 
         {/* Back link */}
-        <Link href="/login" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "rgba(248,244,237,0.45)", fontSize: "13px", fontFamily: F, textDecoration: "none", marginBottom: "32px" }}>
+        <Link href="/login" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "rgba(248,244,237,0.45)", fontSize: "13px", fontFamily: F, textDecoration: "none", marginBottom: "clamp(20px,4vw,32px)" }}>
           <ArrowLeft style={{ width: "14px", height: "14px" }} /> Back to Login
         </Link>
 
         {/* Logo */}
-        <div style={{ textAlign: "center", marginBottom: "36px" }}>
-          <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "12px", marginBottom: "28px", textDecoration: "none" }}>
+        <div style={{ textAlign: "center", marginBottom: "clamp(24px,5vw,36px)" }}>
+          <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "12px", marginBottom: "clamp(18px,4vw,28px)", textDecoration: "none" }}>
             <div style={{ width: "44px", height: "44px", background: "linear-gradient(135deg, #8B7355, #A68B68)", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(139,115,85,0.30)" }}>
               <span style={{ color: "#fff", fontSize: "18px", fontWeight: 800, fontFamily: "serif" }}>D</span>
             </div>
             <span style={{ color: "#F8F4ED", fontWeight: 700, fontSize: "17px", fontFamily: F, letterSpacing: "-0.01em" }}>DNA Investment</span>
           </Link>
-          <h1 className="font-serif" style={{ color: "#F8F4ED", fontSize: "26px", fontWeight: 700, letterSpacing: "-0.03em", marginBottom: "8px" }}>
+          <h1 className="font-serif" style={{ color: "#F8F4ED", fontSize: "clamp(22px,5vw,28px)", fontWeight: 700, letterSpacing: "-0.03em", marginBottom: "8px" }}>
             {done ? "Check Your Email" : "Forgot Password?"}
           </h1>
           <p style={{ color: "rgba(248,244,237,0.45)", fontSize: "14px", fontFamily: F }}>
@@ -54,7 +55,7 @@ export default function ForgotPasswordPage() {
         </div>
 
         {/* Card */}
-        <div style={{ background: "rgba(20,16,12,0.80)", border: "1px solid rgba(255,255,255,0.10)", borderTop: "1px solid rgba(255,255,255,0.18)", borderRadius: "20px", padding: "36px 32px", backdropFilter: "blur(28px)", boxShadow: "0 24px 64px rgba(0,0,0,0.50)" }}>
+        <div style={{ background: "rgba(20,16,12,0.80)", border: "1px solid rgba(255,255,255,0.10)", borderTop: "1px solid rgba(255,255,255,0.18)", borderRadius: "20px", padding: "clamp(22px,5vw,36px) clamp(18px,4vw,32px)", backdropFilter: "blur(28px)", boxShadow: "0 24px 64px rgba(0,0,0,0.50)" }}>
 
           {done ? (
             <div style={{ textAlign: "center", padding: "8px 0" }}>

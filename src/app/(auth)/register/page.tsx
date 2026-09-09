@@ -63,8 +63,9 @@ export default function RegisterPage() {
     <main style={{
       minHeight: "100vh",
       background: "#0A0807",
-      display: "flex", alignItems: "center", justifyContent: "center",
-      padding: "clamp(32px,6vw,60px) 20px",
+      display: "flex", alignItems: "flex-start", justifyContent: "center",
+      padding: "clamp(28px,6vw,60px) clamp(16px,4vw,20px)",
+      paddingTop: "clamp(40px,10vw,80px)",
       position: "relative",
     }}>
       {/* Ambient glow */}

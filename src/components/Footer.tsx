@@ -7,8 +7,8 @@ export default function Footer() {
       <div
         className="max-w-7xl mx-auto"
         style={{
-          paddingLeft: "clamp(20px, 5vw, 48px)",
-          paddingRight: "clamp(20px, 5vw, 48px)",
+          paddingLeft: "clamp(18px, 5vw, 48px)",
+          paddingRight: "clamp(18px, 5vw, 48px)",
         }}
       >
 
@@ -16,11 +16,11 @@ export default function Footer() {
         <div
           style={{
             borderBottom: "1px solid rgba(248,244,237,0.08)",
-            paddingTop: "clamp(48px, 8vw, 96px)",
-            paddingBottom: "clamp(48px, 8vw, 96px)",
+            paddingTop: "clamp(40px, 7vw, 96px)",
+            paddingBottom: "clamp(40px, 7vw, 96px)",
             display: "grid",
             gridTemplateColumns: "repeat(1, 1fr)",
-            gap: "clamp(40px, 6vw, 64px)",
+            gap: "clamp(32px, 5vw, 64px)",
           }}
           className="footer-grid"
         >
@@ -79,7 +79,7 @@ export default function Footer() {
                 color: "rgba(248,244,237,0.55)",
                 fontSize: "clamp(13px, 1.3vw, 15px)",
                 lineHeight: "1.9",
-                maxWidth: "320px",
+                maxWidth: "100%",
                 marginBottom: "clamp(20px, 3vw, 36px)",
               }}
             >

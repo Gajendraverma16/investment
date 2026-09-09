@@ -250,7 +250,7 @@ export default function Home() {
                   fontWeight: 300,
                   margin: 0,
                 }}>
-                  Invest Your Wealth
+                  Invest Your Money 
                   <br />
                   <span style={{ fontWeight: 700, display: "block", marginTop: "0.04em" }}>
                     in Real Assets.
@@ -312,12 +312,12 @@ export default function Home() {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
                   <Link
                     href="/investment-plans"
-                    className="inline-flex items-center justify-center gap-2.5 font-semibold transition-all duration-300 group"
+                    className="inline-flex items-center justify-center gap-2.5 font-semibold transition-all duration-300 group hero-cta-wrap"
                     style={{
                       background: "#1C1812",
                       color: "#F2EDE4",
                       fontSize: "clamp(13px, 1.1vw, 14px)",
-                      padding: "clamp(13px, 1.5vh, 16px) clamp(22px, 2.5vw, 30px)",
+                      padding: "clamp(13px, 1.5vh, 16px) clamp(20px, 2.5vw, 30px)",
                       borderRadius: "999px",
                       letterSpacing: "0.01em",
                       fontWeight: 600,
@@ -346,7 +346,7 @@ export default function Home() {
                       borderColor: "rgba(28,24,18,0.22)",
                       color: "#3A3020",
                       fontSize: "clamp(13px, 1.1vw, 14px)",
-                      padding: "clamp(13px, 1.5vh, 16px) clamp(22px, 2.5vw, 30px)",
+                      padding: "clamp(13px, 1.5vh, 16px) clamp(20px, 2.5vw, 30px)",
                       borderRadius: "999px",
                       background: "transparent",
                       minHeight: "52px",
@@ -411,6 +411,7 @@ export default function Home() {
                 marginLeft: "auto",
                 marginRight: "auto",
                 width: "100%",
+                minWidth: 0,
               }}
             >
               <div style={{

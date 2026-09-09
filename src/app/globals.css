@@ -1490,3 +1490,841 @@ svg {
   .wa-btn     { width: 54px !important; height: 54px !important; }
   .wa-tip     { display: none !important; }
 }
+
+
+/* ═══════════════════════════════════════════════════════
+   DNA INVESTMENT — COMPREHENSIVE RESPONSIVE POLISH
+   Mobile-first improvements across all pages.
+   Does NOT change colors, typography style, or page structure.
+   Targets: 320px, 360px, 375px, 390px, 393px, 414px, 430px
+            768px, 820px, 834px, 1024px, 1280px, 1440px, 1920px
+   ─────────────────────────────────────────────────── */
+
+/* ── 1. GLOBAL OVERFLOW GUARD ──────────────────────────── */
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; max-width: 100%; }
+img, video, svg { max-width: 100%; height: auto; }
+
+/* ── 2. RESPONSIVE TYPOGRAPHY BASE ─────────────────────── */
+/*
+  Headings already use clamp() — these overrides tighten the
+  floor on very small screens so words don't orphan or overflow.
+*/
+@media (max-width: 479px) {
+  h1 { font-size: clamp(28px, 9vw, 44px) !important; line-height: 1.08 !important; }
+  h2 { font-size: clamp(22px, 7.5vw, 36px) !important; line-height: 1.10 !important; }
+  h3 { font-size: clamp(16px, 5.5vw, 22px) !important; line-height: 1.18 !important; }
+}
+@media (max-width: 359px) {
+  h1 { font-size: clamp(26px, 8.5vw, 36px) !important; }
+  h2 { font-size: clamp(20px, 7vw, 28px) !important; }
+}
+
+/* ── 3. SECTION / CONTAINER SPACING ────────────────────── */
+/*
+  All clamp-based padding already scales, but on 320px the
+  lower bound can still push content against the edge on a
+  few sections that use px-6 (24px). We ensure at least 18px.
+*/
+@media (max-width: 359px) {
+  .max-w-7xl,
+  [class*="max-w-"] {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+  /* Override any px-6 / px-5 on very small screens */
+  .px-6 { padding-left: 18px !important; padding-right: 18px !important; }
+  .px-5 { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* ── 4. MOBILE NAVBAR (unchanged desktop, improved mobile) ─ */
+/*  Already handled in Navbar.tsx with injected <style>.
+    These rules add visual polish to the mobile header strip. */
+
+/* Tighten mobile header on 320px so logo + hamburger don't crowd */
+@media (max-width: 359px) {
+  .dna-mobile-header {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}
+
+/* ── 5. HERO SECTION — HOME PAGE ───────────────────────── */
+
+/* On mobile the hero viz card must never exceed viewport width */
+@media (max-width: 1023px) {
+  .hero-visual-mobile-last {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* CTA row — wrap cleanly on narrow screens */
+@media (max-width: 479px) {
+  /* The two hero CTA buttons share flex: 1 1 auto — cap them */
+  .hero-content-mobile-first [href="/investment-plans"],
+  .hero-content-mobile-first [href="/calculator"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}
+
+/* Keep the return-highlight badge from overflowing on 320px */
+@media (max-width: 359px) {
+  /* Return highlight — italic "Get Sure 20% Return." */
+  [style*="Get Sure"] {
+    font-size: clamp(14px, 4.5vw, 18px) !important;
+  }
+}
+
+/* ── 6. HERO INVESTMENT VISUALIZATION CARD ─────────────── */
+/* The "20%" hero number must not overflow on small cards */
+@media (max-width: 479px) {
+  .hero-visual-mobile-last .font-serif[style*="clamp(48px"] {
+    font-size: clamp(38px, 10vw, 56px) !important;
+  }
+  /* "₹12,00,000 → ₹14,40,000" row — stack on very small */
+  .hero-visual-mobile-last [style*="justify-content: space-between"][style*="gap"] {
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+}
+
+/* ── 7. INVESTMENT PLANS PAGE ───────────────────────────── */
+
+/* Anchor nav — let it scroll horizontally, never wrap */
+.anchor-nav-item {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+/* Give the sticky nav bar a safe max-height on mobile */
+@media (max-width: 639px) {
+  [style*="position: sticky"][style*="zIndex: 30"] nav {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  /* Plan number decorative circle — hide on mobile to save space */
+  .plan-num-circle {
+    display: none !important;
+  }
+  /* Make the plan fields grid single-column on 360px and below */
+}
+@media (max-width: 390px) {
+  /* The 2-col fields grid inside plan sections */
+  .grid.grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Illustrative example card — prevent number overflow */
+@media (max-width: 479px) {
+  [style*="Illustrative Example"] ~ div,
+  [style*="Illustrative Total"] {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+}
+
+/* ── 8. CALCULATOR PAGE ─────────────────────────────────── */
+
+/* Result hero number — always break-all to prevent overflow */
+.result-hero-number,
+[style*="clamp(40px,7vw,72px)"],
+[style*="clamp(40px, 7vw, 72px)"] {
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+/* Key stat grid — stays 2-col but cells reduce padding on mobile */
+@media (max-width: 479px) {
+  .grid.grid-cols-2 [style*="background: #F8F4ED"][style*="borderRadius: 14px"],
+  .grid.grid-cols-2 [style*="background: rgba(139,115,85"] {
+    padding: 14px 12px !important;
+  }
+  /* Stat number font size tighten */
+  .grid.grid-cols-2 .font-serif[style*="clamp(18px"] {
+    font-size: clamp(15px, 4.5vw, 20px) !important;
+  }
+}
+
+/* Monthly breakdown bar + text row — prevent name overflow */
+@media (max-width: 479px) {
+  /* Month label width */
+  [style*="Month "][style*="width: 68px"] {
+    width: 52px !important;
+    font-size: 11px !important;
+  }
+  /* Amount text */
+  [style*="Month "] + div + span {
+    font-size: 11px !important;
+  }
+}
+
+/* Calculator disclaimer section safe padding */
+@media (max-width: 479px) {
+  [style*="background: #F0EBE2"] [style*="background: #FFFFFF"][style*="borderRadius"] {
+    padding: 20px 16px !important;
+  }
+}
+
+/* ── 9. PROPERTIES PAGE ─────────────────────────────────── */
+
+/* Search + filter bar — on 360px stack search + filters button */
+@media (max-width: 479px) {
+  /* The filter/count row goes full-width below search */
+  [style*="position: sticky"][style*="zIndex: 20"] .flex.flex-col .flex.gap-3 {
+    flex-wrap: wrap;
+  }
+  /* Filters button full-width on very small screens */
+  [aria-controls="filter-panel"] {
+    flex: 1 1 auto;
+  }
+}
+
+/* Filter panel — 1-col on mobile */
+@media (max-width: 639px) {
+  #filter-panel {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+/* Property card image aspect ratio guard */
+.property-card-premium [style*="clamp(190px"] {
+  height: clamp(180px, 50vw, 230px) !important;
+}
+
+/* Property card CTA button — always accessible height */
+.property-card-premium a[style*="minHeight: 48px"] {
+  min-height: 52px !important;
+  padding: 14px 16px !important;
+}
+
+/* ── 10. PROPERTY DETAIL PAGE ───────────────────────────── */
+
+/* Hero image height — never go below 220px */
+@media (max-width: 479px) {
+  section[style*="clamp(300px, 55vw"] {
+    height: clamp(220px, 55vw, 320px) !important;
+  }
+}
+
+/* Investment detail card — remove sticky on mobile, let it flow */
+@media (max-width: 1023px) {
+  .lg\\:sticky { position: relative !important; top: auto !important; }
+}
+
+/* Key features grid — 1-col on small mobile */
+@media (max-width: 479px) {
+  .grid.grid-cols-1.sm\\:grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* CTA flex — full-width buttons on mobile */
+@media (max-width: 479px) {
+  .flex.flex-col.sm\\:flex-row[class*="gap-4"] a {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center;
+  }
+}
+
+/* Breadcrumb overflow safe */
+.flex.items-center.gap-2 .truncate {
+  max-width: min(160px, 40vw) !important;
+}
+
+/* ── 11. HOME PAGE ADDITIONAL FIXES ─────────────────────── */
+
+/* Plan row — on mobile, description is hidden (hidden sm:block),
+   so the plan name can use more horizontal space */
+@media (max-width: 639px) {
+  .plan-row {
+    padding: 14px 16px !important;
+    min-height: 72px !important;
+  }
+  /* Plan num — reduce min-width on mobile */
+  .plan-row p[style*="minWidth: 28px"] {
+    min-width: 22px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Property row image — minimum width on 320px */
+@media (max-width: 359px) {
+  .property-row [style*="width: clamp(80px"] {
+    width: 70px !important;
+    min-width: 70px !important;
+  }
+}
+
+/* "Why DNA" section image overlay badges — prevent overflow */
+@media (max-width: 479px) {
+  .absolute[style*="top: 7%"][style*="padding: 10px 16px"],
+  .absolute[style*="bottom: 7%"][style*="padding: 10px 16px"] {
+    padding: 8px 12px !important;
+  }
+  .absolute[style*="20px"] .font-serif {
+    font-size: 16px !important;
+  }
+}
+
+/* Dashboard preview card in home section — safe on mobile */
+@media (max-width: 639px) {
+  [style*="background: #FDFAF5"][style*="borderRadius: 8px"],
+  [style*="background: #181410"][style*="borderRadius: 20px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ── 12. DASHBOARD PAGE ─────────────────────────────────── */
+
+/* Stats grid — 2-col on all mobile, never 1-col squish */
+@media (max-width: 639px) {
+  .grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-5 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+}
+/* On 320px allow stat cards to be a tiny bit smaller */
+@media (max-width: 359px) {
+  .grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-5 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-5 > div {
+    padding: 14px 10px !important;
+  }
+}
+
+/* Desktop tab bar — allow horizontal scroll on tablet if needed */
+@media (max-width: 767px) {
+  /* Tab bar is hidden on mobile — the mobile dropdown handles it */
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* sm tab bar: allow wrap */
+  .hidden.sm\\:flex[style*="flexWrap: wrap"] {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Investment row grid inside investments tab — 2-col on small mobile */
+@media (max-width: 479px) {
+  .grid.grid-cols-2.sm\\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Quick links row — 1-col on narrow mobile */
+@media (max-width: 479px) {
+  .grid.grid-cols-1.sm\\:grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Documents grid — 1-col on small mobile */
+@media (max-width: 479px) {
+  .grid.grid-cols-1.sm\\:grid-cols-2:has([style*="FileText"]) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* KYC and Profile max-width — allow full width on mobile */
+@media (max-width: 639px) {
+  [style*="maxWidth: 560px"] {
+    max-width: 100% !important;
+  }
+}
+
+/* Dashboard header — ensure title doesn't overflow */
+@media (max-width: 359px) {
+  [style*="Investor Dashboard"] {
+    font-size: 15px !important;
+  }
+}
+
+/* ── 13. AUTH PAGES (Login / Register / Forgot Password) ── */
+
+/* Outer padding — give breathing room on 320px */
+@media (max-width: 479px) {
+  main[style*="background: #0A0807"][style*="alignItems: center"] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+    align-items: flex-start !important;
+  }
+}
+
+/* Card inner padding — tighten on 320px */
+@media (max-width: 359px) {
+  [style*="background: rgba(20,16,12,0.80)"][style*="borderRadius: 20px"] {
+    padding: 22px 18px !important;
+  }
+}
+
+/* Ensure all auth inputs are fully accessible-sized */
+@media (max-width: 479px) {
+  [style*="background: rgba(255,255,255,0.06)"] input {
+    font-size: 16px !important;
+    min-height: 52px !important;
+  }
+}
+
+/* Logo block in auth — reduce bottom margin on 320px */
+@media (max-width: 359px) {
+  [style*="textAlign: center"][style*="marginBottom: clamp"] {
+    margin-bottom: 20px !important;
+  }
+}
+
+/* Forgot password — card padding */
+@media (max-width: 479px) {
+  main[style*="background: #0A0807"] [style*="padding: 36px 32px"] {
+    padding: 24px 18px !important;
+  }
+}
+
+/* ── 14. CONTACT PAGE ───────────────────────────────────── */
+
+/* On mobile the 5-col grid becomes 1-col (already handled by
+   grid-cols-1 lg:grid-cols-5). Extra: ensure card padding is
+   comfortable. */
+@media (max-width: 639px) {
+  /* Contact form card */
+  .lg\\:col-span-3[style*="borderRadius: 20px"],
+  .lg\\:col-span-3[style*="background: #FFFFFF"] {
+    border-radius: 16px !important;
+  }
+  /* Office hours day/time wrap on 320px */
+  [style*="Monday – Friday"] {
+    font-size: 12px !important;
+  }
+}
+@media (max-width: 359px) {
+  [style*="Send Message"],
+  [style*="Send Message"] span {
+    font-size: 14px !important;
+  }
+}
+
+/* ── 15. DNA FINSERV PAGE ───────────────────────────────── */
+
+/* Partnership cards grid — 1-col on mobile (handled by grid-cols-1 lg:grid-cols-2)
+   Extra: reduce card padding on mobile */
+@media (max-width: 639px) {
+  [style*="background: #1A1A1A"][style*="padding: 36px 32px"],
+  [style*="background: #F8F4ED"][style*="padding: 36px 32px"] {
+    padding: 24px 20px !important;
+  }
+}
+
+/* Services grid — already 1-col mobile, sm:2-col. Fine. */
+
+/* Important Note — tighten padding */
+@media (max-width: 479px) {
+  [style*="background: rgba(139,115,85,0.06)"][style*="padding: 28px 28px"] {
+    padding: 20px 16px !important;
+  }
+}
+
+/* CTA section buttons — full width on mobile */
+@media (max-width: 479px) {
+  [style*="background: #0A0807"] .flex-col.sm\\:flex-row a,
+  [style*="background: #0A0807"] .flex-col.sm\\:flex-row button {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: center;
+  }
+}
+
+/* ── 16. ABOUT PAGE ─────────────────────────────────────── */
+
+/* Mission/Vision cards — tighten padding on mobile */
+@media (max-width: 639px) {
+  [style*="padding: 36px 32px"][style*="borderRadius: 20px"] {
+    padding: 24px 18px !important;
+  }
+}
+
+/* What We Do grid — 2-col on sm is fine; 1-col on mobile */
+/* already grid-cols-1 md:grid-cols-2 lg:grid-cols-4 — OK */
+
+/* Ecosystem grid — 1-col on mobile */
+/* already grid-cols-1 md:grid-cols-3 — OK */
+
+/* About + finserv hero description font */
+@media (max-width: 479px) {
+  [style*="fontSize: 17px"][style*="maxWidth: 520px"] {
+    font-size: 15px !important;
+  }
+}
+
+/* ── 17. WHY DNA PAGE ───────────────────────────────────── */
+
+/* Core Values — already 1-col mobile. Card padding tighten. */
+@media (max-width: 479px) {
+  [style*="padding: clamp(22px,3vw,28px)"] {
+    padding: 18px !important;
+  }
+}
+
+/* Investment Journey steps — comfortable on narrow */
+@media (max-width: 479px) {
+  [style*="maxWidth: 760px"] > div {
+    padding: 14px 0 !important;
+  }
+  [style*="minWidth: 36px"] {
+    min-width: 28px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* DNA Ecosystem — already 1-col mobile. Center text on single col. */
+@media (max-width: 639px) {
+  [style*="background: #1A1A1A"][style*="textAlign: center"],
+  [style*="background: #FFFFFF"][style*="textAlign: center"] {
+    padding: 24px 20px !important;
+  }
+}
+
+/* ── 18. LEGAL PAGES (Terms, Privacy, Disclaimer, Investment Disclosure) ── */
+
+/* Hero padding top on mobile — these pages use clamp(130px, 18vh, 180px)
+   which is fine at 375px but at 320px can be too tall */
+@media (max-width: 479px) {
+  [style*="paddingTop: \"clamp(130px, 18vh, 180px)\""],
+  [style*="paddingTop: clamp(130px, 18vh, 180px)"],
+  [style*="clamp(130px, 18vh, 180px)"] {
+    padding-top: clamp(90px, 22vw, 130px) !important;
+  }
+}
+/* More robust: target the dark hero sections on these pages */
+@media (max-width: 479px) {
+  .max-w-7xl[style*="paddingTop"] {
+    padding-top: max(90px, 20vw) !important;
+  }
+}
+
+/* Legal content — ensure horizontal padding is safe */
+@media (max-width: 479px) {
+  .max-w-3xl {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+}
+
+/* Legal hero h1 responsive floor */
+@media (max-width: 479px) {
+  [style*="clamp(40px, 6vw, 72px)"] {
+    font-size: clamp(28px, 9vw, 44px) !important;
+  }
+}
+
+/* Section paragraph body text — comfortable reading on mobile */
+@media (max-width: 479px) {
+  [style*="fontSize: 15px"][style*="lineHeight: 1.8"] {
+    font-size: 14px !important;
+  }
+}
+
+/* ── 19. FOOTER ─────────────────────────────────────────── */
+
+/* Ensure the footer's left/right padding doesn't shrink below 18px */
+@media (max-width: 479px) {
+  footer .max-w-7xl {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+  /* Link column inner grid — 2-col on mobile is already set,
+     but tighten the gap */
+  .footer-links-grid {
+    gap: 24px !important;
+  }
+  /* Brand description text — tighten line-length */
+  footer p[style*="maxWidth: 320px"] {
+    max-width: 100% !important;
+  }
+  /* Contact info items — reduce icon margin */
+  footer .flex.items-start.gap-4 {
+    gap: 12px !important;
+  }
+}
+
+/* Footer bottom bar — stack properly on mobile */
+@media (max-width: 639px) {
+  .footer-bottom {
+    gap: 12px !important;
+    text-align: center;
+  }
+  .footer-bottom > * {
+    text-align: center !important;
+  }
+}
+
+/* Disclaimer text block in footer — wrap gracefully */
+@media (max-width: 479px) {
+  footer [style*="lineHeight: 1.75"],
+  footer [style*="lineHeight: '1.75'"] {
+    font-size: 12px !important;
+  }
+}
+
+/* ── 20. WHATSAPP BUTTON — mobile safe zone ─────────────── */
+/* Already handled in globals.css wa-wrapper rule.
+   Re-enforce in case of specificity conflict. */
+@media (max-width: 639px) {
+  .wa-wrapper {
+    bottom: 18px !important;
+    right: 18px !important;
+    width: 54px !important;
+    height: 54px !important;
+  }
+  .wa-btn {
+    width: 54px !important;
+    height: 54px !important;
+  }
+}
+
+/* ── 21. TABLET RANGE (768px–1023px) ────────────────────── */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  /* Properties grid — 2-col on tablet already (sm:grid-cols-2) */
+
+  /* Investment plans — fields still 2-col */
+
+  /* Hero viz card — center on tablet */
+  .hero-visual-mobile-last {
+    max-width: 420px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Dashboard stats — 3-col on tablet (already sm:grid-cols-3) */
+
+  /* Auth cards — max-width is fine at 420px */
+
+  /* Contact form grid — 1-col on tablet (handled by lg:grid-cols-5) */
+
+  /* Navbar mobile header continues to show at this range — correct */
+
+  /* Plan sections hero text */
+  h1[style*="clamp(30px,5vw,72px)"] {
+    font-size: clamp(36px, 6vw, 56px) !important;
+  }
+}
+
+/* ── 22. LARGE DESKTOP REGRESSION GUARD ─────────────────── */
+
+/* Desktop navbar must remain unchanged — no overrides above 1024px on it */
+@media (min-width: 1024px) {
+  .dna-desktop-nav { display: flex !important; }
+  .dna-mobile-header { display: none !important; }
+  .dna-mobile-drawer { display: none !important; }
+}
+
+/* Ensure max-w-7xl content doesn't shrink on 1920px */
+@media (min-width: 1536px) {
+  .max-w-7xl { max-width: 1280px; }
+}
+
+/* ── 23. INVESTMENT PLANS — PLAN SECTION MOBILE LAYOUT ──── */
+
+/* On mobile, the lg:grid-cols-3 plan layout already collapses to 1-col.
+   Extra refinements for the content cards: */
+@media (max-width: 639px) {
+  /* CTA button in plan sections — full width */
+  [style*="cta"] a,
+  a[href="/calculator"][style*="borderRadius: 12px"],
+  a[href="/contact"][style*="borderRadius: 12px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: center;
+  }
+  /* Plan section title font floor */
+  h2[style*="clamp(24px,3.5vw,44px)"] {
+    font-size: clamp(22px, 6.5vw, 34px) !important;
+  }
+}
+
+/* ── 24. CALCULATOR — INPUT CARD ───────────────────────── */
+/* Already full-width. Tighten card padding on 320px */
+@media (max-width: 359px) {
+  [style*="padding: clamp(24px,4vw,40px)"][style*="background: #FFFFFF"][style*="borderRadius: 20px"] {
+    padding: 18px 14px !important;
+  }
+}
+
+/* ── 25. PROPERTIES — EMPTY STATE ──────────────────────── */
+@media (max-width: 479px) {
+  [style*="paddingTop: clamp(48px,10vw,96px)"][style*="paddingBottom: clamp(48px,10vw,96px)"] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+}
+
+/* ── 26. HOME PAGE — CALCULATOR & WHY-DNA SECTIONS ──────── */
+@media (max-width: 639px) {
+  /* Calculator section feature list */
+  ul[style*="display: flex"][style*="flexDirection: column"] li {
+    font-size: 13px !important;
+  }
+  /* "Open Calculator" button */
+  a[href="/calculator"][style*="minHeight: 50px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ── 27. FULL-WIDTH CTA BUTTONS ON MOBILE ───────────────── */
+@media (max-width: 479px) {
+  /* Any flex-col sm:flex-row CTA block: make buttons full-width */
+  .flex.flex-col.sm\\:flex-row > a,
+  .flex.flex-col.sm\\:flex-row > button {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* ── 28. IMAGES — ASPECT RATIO GUARD ──────────────────────  */
+/* Next/Image fill containers — prevent height collapse */
+[style*="position: relative"][style*="overflow: hidden"] > img {
+  object-fit: cover;
+}
+
+/* ── 29. SCROLL PADDING OFFSET (sticky navbars) ─────────── */
+/* Accounts for mobile header + anchor nav when scrolling to section */
+@media (max-width: 1023px) {
+  [id] { scroll-margin-top: 80px; }
+}
+@media (max-width: 639px) {
+  [id] { scroll-margin-top: 70px; }
+}
+
+/* ── 30. INVESTMENT PLANS — HERO PADDING ON MOBILE ──────── */
+@media (max-width: 479px) {
+  /* Section hero padding: only clamp the top, give adequate space */
+  [style*="paddingTop: \"clamp(96px,15vh,136px)\""],
+  [style*="paddingTop: clamp(96px,15vh,136px)"] {
+    padding-top: clamp(80px, 18vw, 100px) !important;
+  }
+}
+
+/* END DNA INVESTMENT RESPONSIVE POLISH */
+
+
+/* ── Investment Plans: fields grid 1-col on very small screens ── */
+.plan-fields-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 380px) {
+  .plan-fields-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Hero CTA: full-width stack on 360px and below ── */
+@media (max-width: 380px) {
+  .hero-cta-wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}
+
+/* ── Calculator: stat card numbers shrink on 320px ── */
+@media (max-width: 380px) {
+  .grid.grid-cols-2 .font-serif {
+    font-size: clamp(14px, 4.5vw, 20px) !important;
+  }
+}
+
+/* ── Dashboard quick links: 1-col on very small ── */
+@media (max-width: 380px) {
+  .grid.grid-cols-1.sm\\:grid-cols-3 {
+    gap: 10px !important;
+  }
+}
+
+/* ── Legal page hero: safer top padding on very small ── */
+@media (max-width: 380px) {
+  .max-w-7xl.mx-auto.px-6 {
+    padding-top: 88px !important;
+  }
+}
+
+
+/* ── Dashboard: hide scrollbar on tab bar ── */
+.hidden.sm\\:flex[style*="overflowX: auto"]::-webkit-scrollbar,
+[style*="scrollbarWidth: none"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Dashboard: 5th stat card spans full width on mobile ── */
+@media (max-width: 639px) {
+  .dash-stats-grid > .col-span-2 {
+    grid-column: span 2;
+  }
+  .dash-stats-grid > .col-span-2 > div {
+    width: 100%;
+  }
+}
+
+/* ── Dashboard investment detail grid: truncate plan value ── */
+@media (max-width: 479px) {
+  .grid.grid-cols-2.sm\\:grid-cols-4 > div > p:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
+
+/* ── Footer link columns: tighter gap on 320px ── */
+@media (max-width: 359px) {
+  .footer-links-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+  footer li a, footer li span {
+    font-size: 13px !important;
+  }
+}
+
+/* ── Footer contact items: prevent email from overflowing ── */
+footer .flex.items-start.gap-4 span,
+footer .flex.items-start.gap-3 span {
+  overflow-wrap: break-word;
+  word-break: break-all;
+  min-width: 0;
+}
+
+/* ── Dashboard header title: prevent overflow on 320px ── */
+@media (max-width: 359px) {
+  [style*="Investor Dashboard"] {
+    font-size: 15px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ── Stat card value — prevent overflow on very small screens ── */
+@media (max-width: 359px) {
+  .dash-stats-grid [style*="fontFamily: SERIF"],
+  .dash-stats-grid [style*="clamp(20px,2.5vw,26px)"] {
+    font-size: clamp(16px, 4.5vw, 22px) !important;
+  }
+  .dash-stats-grid [style*="borderRadius: 18px"] {
+    padding: 12px 10px !important;
+  }
+}

@@ -156,12 +156,12 @@ export default function DashboardPage() {
   const handleTabChange = (id: string) => { setActiveTab(id); setMenuOpen(false); };
   const currentTab = tabs.find(t => t.id === activeTab);
 
-  /* shared input style */
+  /* shared input style — 16px prevents iOS auto-zoom on focus */
   const inputStyle: React.CSSProperties = {
     width: "100%", padding: "13px 16px",
     borderRadius: "10px", border: `1px solid ${C.sand}`,
     background: C.white, color: C.charcoal,
-    fontFamily: F, fontSize: "15px", outline: "none",
+    fontFamily: F, fontSize: "16px", outline: "none",
     transition: "border-color 0.2s ease, box-shadow 0.2s ease",
     boxSizing: "border-box",
   };
@@ -269,16 +269,20 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Desktop tab bar */}
+        {/* Desktop tab bar — scrollable on tablet so 6 tabs always fit */}
         <div
           role="tablist"
           className="hidden sm:flex"
           style={{
-            flexWrap: "wrap", gap: "6px",
+            flexWrap: "nowrap",
+            overflowX: "auto",
+            WebkitOverflowScrolling: "touch",
+            gap: "6px",
             background: C.white, borderRadius: "16px",
             border: `1px solid ${C.sand}`, padding: "8px",
             boxShadow: "0 2px 12px rgba(26,26,26,0.05)",
             marginBottom: "clamp(20px,3vw,32px)",
+            scrollbarWidth: "none",
           }}
         >
           {tabs.map(({ id, label, Icon }) => (
@@ -296,6 +300,8 @@ export default function DashboardPage() {
                 fontFamily: F, fontSize: "13px", fontWeight: activeTab === id ? 700 : 500,
                 cursor: "pointer", minHeight: "44px", border: "none",
                 transition: "all 0.2s ease",
+                flexShrink: 0,
+                whiteSpace: "nowrap",
                 boxShadow: activeTab === id ? "0 4px 16px rgba(26,26,26,0.18)" : "none",
               }}
               onMouseEnter={e => { if (activeTab !== id) { (e.currentTarget as HTMLElement).style.background = C.sandBg; (e.currentTarget as HTMLElement).style.color = C.charcoal; } }}
@@ -311,13 +317,15 @@ export default function DashboardPage() {
         {activeTab === "overview" && (
           <div style={{ display: "flex", flexDirection: "column", gap: "clamp(16px,2.5vw,24px)" }}>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              <StatCard Icon={Wallet}    label="Total Invested" value={`₹${(stats.totalInvested / 100000).toFixed(1)}L`} />
-              <StatCard Icon={Building}  label="Active"         value={`${stats.activeInvestments}`} sublabel="investments" />
-              <StatCard Icon={PieChart}  label="Portfolio"      value={`₹${(stats.portfolioValue / 100000).toFixed(1)}L`} />
-              <StatCard Icon={TrendingUp} label="Returns"       value={`₹${(stats.returns / 100000).toFixed(1)}L`} highlight />
-              <StatCard Icon={Calendar}  label="Next Payment"   value={`₹${(stats.nextPayment / 100000).toFixed(0)}L`} />
+            {/* Stats — 2-col mobile, 3-col sm, 5-col lg */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 dash-stats-grid">
+              <StatCard Icon={Wallet}     label="Total Invested" value={`₹${(stats.totalInvested / 100000).toFixed(1)}L`} />
+              <StatCard Icon={Building}   label="Active"         value={`${stats.activeInvestments}`} sublabel="investments" />
+              <StatCard Icon={PieChart}   label="Portfolio"      value={`₹${(stats.portfolioValue / 100000).toFixed(1)}L`} />
+              <StatCard Icon={TrendingUp} label="Returns"        value={`₹${(stats.returns / 100000).toFixed(1)}L`} highlight />
+              <div className="col-span-2 sm:col-span-1">
+                <StatCard Icon={Calendar} label="Next Payment" value={`₹${(stats.nextPayment / 100000).toFixed(0)}L`} />
+              </div>
             </div>
 
             {/* Portfolio overview */}
@@ -563,7 +571,7 @@ export default function DashboardPage() {
         {activeTab === "profile" && (
           <Card>
             <CardHeader title="Profile Settings" />
-            <div style={{ padding: "clamp(20px,3vw,28px)", maxWidth: "560px" }}>
+            <div style={{ padding: "clamp(20px,3vw,28px)", maxWidth: "min(560px, 100%)" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "clamp(16px,2.2vw,20px)" }}>
                 {[
                   { label: "Full Name", id: "fullName",     type: "text",  value: "John Doe",         autocomplete: "name"  },
@@ -605,7 +613,7 @@ export default function DashboardPage() {
         {activeTab === "kyc" && (
           <Card>
             <CardHeader title="KYC Status" />
-            <div style={{ padding: "clamp(20px,3vw,28px)", maxWidth: "560px" }}>
+            <div style={{ padding: "clamp(20px,3vw,28px)", maxWidth: "min(560px, 100%)" }}>
               {/* Verified badge */}
               <div style={{
                 display: "flex", alignItems: "center", gap: "16px",

@@ -29,13 +29,13 @@ export default function AboutPage() {
       {/* ── HERO ── */}
       <section style={hero}>
         <div className="absolute inset-0 pointer-events-none" style={glow} />
-        <div className="max-w-7xl mx-auto px-6 lg:px-16 relative z-10"
-          style={{ paddingTop: "clamp(130px, 18vh, 180px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
-          <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "20px", fontFamily: F.inter }} className="uppercase">About Us</p>
-          <h1 className="font-serif" style={{ fontSize: "clamp(40px, 6vw, 72px)", color: "#F8F4ED", letterSpacing: "-0.04em", lineHeight: "1.0", fontWeight: 700, marginBottom: "20px" }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 relative z-10"
+          style={{ paddingTop: "clamp(90px, 15vh, 160px)", paddingBottom: "clamp(48px, 6vw, 80px)" }}>
+          <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "16px", fontFamily: F.inter }} className="uppercase">About Us</p>
+          <h1 className="font-serif" style={{ fontSize: "clamp(30px,7vw,72px)", color: "#F8F4ED", letterSpacing: "-0.04em", lineHeight: "1.0", fontWeight: 700, marginBottom: "16px" }}>
             About<br /><span style={{ color: "#C9A87A", fontStyle: "italic" }}>DNA Investment.</span>
           </h1>
-          <p style={{ color: "rgba(248,244,237,0.55)", fontSize: "17px", maxWidth: "520px", lineHeight: "1.75", fontFamily: F.inter }}>
+          <p style={{ color: "rgba(248,244,237,0.55)", fontSize: "clamp(14px,1.3vw,17px)", maxWidth: "520px", lineHeight: "1.75", fontFamily: F.inter }}>
             A technology-first Investment platform designed to provide structured, transparent investment opportunities.
           </p>
         </div>
@@ -44,14 +44,14 @@ export default function AboutPage() {
 
       {/* ── MISSION & VISION ── */}
       <section style={{ background: "#FFFFFF" }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-16"
-          style={{ paddingTop: "clamp(64px, 8vw, 100px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16"
+          style={{ paddingTop: "clamp(48px, 7vw, 100px)", paddingBottom: "clamp(48px, 7vw, 100px)" }}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {[
               { Icon: Target, title: "Our Mission", desc: "To democratize Investment by providing structured, transparent, and technology-driven investment opportunities accessible to a wider range of investors." },
               { Icon: Eye,    title: "Our Vision",  desc: "To become India's leading technology-powered Investment platform, known for transparency, trust, and innovative investment solutions." },
             ].map(({ Icon, title, desc }) => (
-              <div key={title} style={{ background: "#F8F4ED", border: "1px solid #E8E0D4", borderRadius: "20px", padding: "36px 32px" }}>
+              <div key={title} style={{ background: "#F8F4ED", border: "1px solid #E8E0D4", borderRadius: "20px", padding: "clamp(22px,3vw,36px) clamp(20px,3vw,32px)" }}>
                 <div style={{ width: "52px", height: "52px", background: "rgba(139,115,85,0.10)", border: "1px solid rgba(139,115,85,0.22)", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "24px" }}>
                   <Icon style={{ width: "24px", height: "24px", color: "#8B7355" }} />
                 </div>
@@ -65,8 +65,8 @@ export default function AboutPage() {
 
       {/* ── WHAT WE DO ── */}
       <section style={{ background: "#F8F4ED" }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-16"
-          style={{ paddingTop: "clamp(64px, 8vw, 100px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16"
+          style={{ paddingTop: "clamp(48px, 7vw, 100px)", paddingBottom: "clamp(48px, 7vw, 100px)" }}>
           <div style={{ marginBottom: "clamp(40px, 5vw, 60px)" }}>
             <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "16px", fontFamily: F.inter }} className="uppercase">What We Do</p>
             <h2 className="font-serif" style={{ fontSize: "clamp(28px, 3.5vw, 48px)", color: "#1A1A1A", letterSpacing: "-0.04em", fontWeight: 700 }}>
@@ -94,8 +94,8 @@ export default function AboutPage() {
 
       {/* ── DNA ECOSYSTEM ── */}
       <section style={{ background: "#0F0F0F" }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-16"
-          style={{ paddingTop: "clamp(64px, 8vw, 100px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16"
+          style={{ paddingTop: "clamp(48px, 7vw, 100px)", paddingBottom: "clamp(48px, 7vw, 100px)" }}>
           <div className="text-center" style={{ marginBottom: "clamp(40px, 5vw, 64px)" }}>
             <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "16px", fontFamily: F.inter }} className="uppercase">Ecosystem</p>
             <h2 className="font-serif" style={{ fontSize: "clamp(28px, 3.5vw, 48px)", color: "#F8F4ED", letterSpacing: "-0.04em", fontWeight: 700 }}>The DNA Ecosystem</h2>
@@ -122,8 +122,8 @@ export default function AboutPage() {
 
       {/* ── OUR FOCUS ── */}
       <section style={{ background: "#FFFFFF" }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-16"
-          style={{ paddingTop: "clamp(64px, 8vw, 100px)", paddingBottom: "clamp(64px, 8vw, 100px)" }}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16"
+          style={{ paddingTop: "clamp(48px, 7vw, 100px)", paddingBottom: "clamp(48px, 7vw, 100px)" }}>
           <div style={{ marginBottom: "clamp(40px, 5vw, 60px)" }}>
             <p style={{ color: "#8B7355", fontSize: "10px", letterSpacing: "0.32em", fontWeight: 700, marginBottom: "16px", fontFamily: F.inter }} className="uppercase">Our Focus</p>
             <h2 className="font-serif" style={{ fontSize: "clamp(28px, 3.5vw, 48px)", color: "#1A1A1A", letterSpacing: "-0.04em", fontWeight: 700 }}>Designed for the Indian market.</h2>
